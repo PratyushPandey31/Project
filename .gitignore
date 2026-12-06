@@ -1,5 +1,48 @@
+# Environment variables & private credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials.json
+service-account*.json
+.npmrc
+
+# Deployment & local cloud config (contains org/project IDs)
 .vercel/
+.netlify/
+.firebase/
+
+# Dependencies, builds & temp/cache files
 node_modules/
+dist/
+build/
+.cache/
+tmp/
+.tmp/
+
+# Logs & runtime outputs
 *.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local IDE, editor & AI assistant folders
+.vscode/
+.idea/
+*.swp
+*.swo
+.gemini/
+.claude/
+.cursor/
+.agent/
+
+# OS metadata files
 .DS_Store
 Thumbs.db
+desktop.ini
