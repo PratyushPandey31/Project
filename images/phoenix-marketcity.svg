@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b19"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+    <linearGradient id="plazaFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <radialGradient id="fountainGlow" cx="50%" cy="72%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="60%" stop-color="#818cf8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#nightSky)"/>
+  <rect y="455" width="1200" height="220" fill="url(#plazaFloor)"/>
+  <ellipse cx="600" cy="520" rx="390" ry="120" fill="url(#fountainGlow)"/>
+  <!-- European Facade Wings -->
+  <rect x="60" y="150" width="320" height="310" rx="8" fill="#172036" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="820" y="150" width="320" height="310" rx="8" fill="#172036" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Central Glass Atrium Arch -->
+  <path d="M400 460 L400 185 Q600 55 800 185 L800 460 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.7"/>
+  <path d="M430 460 L430 205 Q600 95 770 205 L770 460 Z" fill="#1e293b" opacity="0.65"/>
+  <!-- Glowing Window Grids -->
+  <g fill="#fde68a" opacity="0.75">
+    <rect x="95" y="190" width="42" height="58" rx="4"/><rect x="165" y="190" width="42" height="58" rx="4"/><rect x="235" y="190" width="42" height="58" rx="4"/><rect x="305" y="190" width="42" height="58" rx="4"/>
+    <rect x="95" y="280" width="42" height="58" rx="4"/><rect x="165" y="280" width="42" height="58" rx="4"/><rect x="235" y="280" width="42" height="58" rx="4"/><rect x="305" y="280" width="42" height="58" rx="4"/>
+    <rect x="855" y="190" width="42" height="58" rx="4"/><rect x="925" y="190" width="42" height="58" rx="4"/><rect x="995" y="190" width="42" height="58" rx="4"/><rect x="1065" y="190" width="42" height="58" rx="4"/>
+    <rect x="855" y="280" width="42" height="58" rx="4"/><rect x="925" y="280" width="42" height="58" rx="4"/><rect x="995" y="280" width="42" height="58" rx="4"/><rect x="1065" y="280" width="42" height="58" rx="4"/>
+  </g>
+  <!-- Illuminated Fountain Jets -->
+  <ellipse cx="600" cy="545" rx="160" ry="30" fill="#0ea5e9" opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M565 540 Q580 420 600 410 Q620 420 635 540" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.85"/>
+  <path d="M525 545 Q555 450 600 440 Q645 450 675 545" fill="none" stroke="#a5b4fc" stroke-width="3" opacity="0.7"/>
+  <!-- Festive String Lights -->
+  <path d="M60 155 Q330 220 600 130 Q870 220 1140 155" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.6"/>
+  <g fill="#fef08a">
+    <circle cx="150" cy="175" r="4"/><circle cx="240" cy="184" r="4"/><circle cx="330" cy="184" r="4"/><circle cx="440" cy="166" r="4"/>
+    <circle cx="600" cy="130" r="5"/><circle cx="760" cy="166" r="4"/><circle cx="870" cy="184" r="4"/><circle cx="960" cy="184" r="4"/><circle cx="1050" cy="175" r="4"/>
+  </g>
+</svg>

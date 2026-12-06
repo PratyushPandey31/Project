@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1124"/>
+      <stop offset="100%" stop-color="#4a1d3d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="600" cy="320" r="360" fill="url(#glow)"/>
+  
+        <rect x="310" y="250" width="580" height="250" rx="8" fill="#17152e" stroke="#fbbf24" stroke-width="2"/>
+        <rect x="530" y="130" width="140" height="370" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2.5"/>
+        <polygon points="520,135 600,65 680,135" fill="#fbbf24" opacity="0.8"/>
+        <circle cx="600" cy="215" r="32" fill="#fde68a" opacity="0.88"/>
+      
+  <rect x="280" y="540" width="640" height="58" rx="29" fill="rgba(6,9,17,0.78)" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="600" y="577" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="4" fill="#f8fafc" text-anchor="middle">CRAWFORD MARKET • 1869</text>
+</svg>

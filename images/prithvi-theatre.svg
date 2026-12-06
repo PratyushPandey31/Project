@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f0c0a"/>
+      <stop offset="100%" stop-color="#4c1610"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="600" cy="320" r="360" fill="url(#glow)"/>
+  
+        <path d="M120 220 Q600 320 1080 220" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.7"/>
+        <circle cx="200" cy="245" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="320" cy="263" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="440" cy="245" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="560" cy="263" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="680" cy="245" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="800" cy="263" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="920" cy="245" r="9" fill="#fbbf24" opacity="0.9"/><circle cx="1020" cy="263" r="9" fill="#fbbf24" opacity="0.9"/>
+        <rect x="440" y="340" width="320" height="230" rx="18" fill="rgba(255,255,255,0.06)" stroke="#fbbf24" stroke-width="2.5"/>
+        <circle cx="600" cy="435" r="52" fill="#fbbf24" opacity="0.22"/>
+        <path d="M565 445 Q600 480 635 445 L625 495 L575 495 Z" fill="#fbbf24" opacity="0.85"/>
+      
+  <rect x="280" y="540" width="640" height="58" rx="29" fill="rgba(6,9,17,0.78)" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="600" y="577" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="4" fill="#f8fafc" text-anchor="middle">PRITHVI THEATRE & CAFE</text>
+</svg>

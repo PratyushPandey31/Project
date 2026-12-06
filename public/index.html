@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aamchi Safar • Mumbai Local Stations, Planner & Anti-Scam Navigator</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Glassmorphic Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=pratyush2026">
+</head>
+<body>
+
+  <!-- Ambient Glow Orbs for Glassmorphism -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <div class="content-wrapper">
+    
+    <!-- Real-Time Mumbai Local Status Ticker (Clickable) -->
+    <div class="live-ticker-banner" id="live-ticker-banner" title="Click to view live network alert">
+      <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: #34d399; white-space: nowrap; padding-left: 8px;">
+        <span class="pulse-dot"></span> LIVE NETWORK:
+      </div>
+      <div class="ticker-content">
+        <span class="ticker-item"><strong style="color: #ff4b72;">Western Line:</strong> Churchgate to Dahanu Road running normal (Headway: 3 min)</span>
+        <span class="ticker-item"><strong style="color: #f59e0b;">Central Line:</strong> CSMT to Kalyan / Karjat on time</span>
+        <span class="ticker-item"><strong style="color: #06b6d4;">Harbour Line:</strong> CSMT to Panvel normal service</span>
+        <span class="ticker-item">🛡️ <strong>Safety Advisory:</strong> GRP & RPF Nirbhaya squad active across all major FOBs and Ladies Coaches</span>
+        <span class="ticker-item">👮 <strong>Ladies Special:</strong> Churchgate Slow approaching Dadar PF 3 (12:45 PM)</span>
+        <span class="ticker-item">⚖️ <strong>MMRTA 2026 Gazette:</strong> Auto ₹27 min (₹18.22/km) • Kaali-Peeli Taxi ₹33 min (₹21.90/km) • BEST ₹10 Non-AC / ₹12 AC • Call 1800-22-0110 for refusal</span>
+      </div>
+    </div>
+
+    <!-- Top Glassmorphic Navbar -->
+    <header class="navbar">
+      <a href="#" class="brand">
+        <div class="brand-icon">🚆</div>
+        <div>
+          <div class="brand-title">Aamchi Safar • Mumbai Local</div>
+          <div class="brand-subtitle">Transit Guide • First-Timer Planner • Anti-Scam Shield</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="ist-clock-badge hide-mobile">
+          <span class="ist-clock-dot"></span>
+          <span id="ist-clock-val">12:30:00 PM IST</span> • <span id="ist-rush-status" style="color: #34d399; font-weight: 800;">CALM HOURS</span>
+        </div>
+        <div style="display: flex; gap: 16px; font-size: 0.82rem; color: var(--text-muted);" class="hide-mobile">
+          <div>🚉 Stations: <strong id="total-stations-count" style="color: #fff;">24</strong></div>
+          <div>📍 Attractions: <strong id="total-places-count" style="color: #fff;">45</strong></div>
+        </div>
+        <button class="btn-emergency-sos" id="open-sos-modal-btn">
+          <span>🚨</span> 24x7 SOS Safety
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Coastal Horizon Telemetry Bar & Creator Badge -->
+    <div class="horizon-telemetry-strip" id="horizon-telemetry">
+      <div class="horizon-items-group">
+        <div class="horizon-pill">🌤️ Mumbai Coast: <strong>28°C • Pleasant Sea Breeze</strong></div>
+        <div class="horizon-pill">🌅 Golden Sunset Window: <strong id="horizon-sunset-status">5:45 PM – 6:20 PM</strong></div>
+        <div class="horizon-pill">🌊 Arabian Sea Tide: <strong id="horizon-tide-status" style="color: #34d399;">Low/Moderate • Haji Ali Causeway Open</strong></div>
+      </div>
+      <div class="pratyush-creator-badge">
+        <span>✨</span> Live Mumbai Guide • 24 Stations • 45 Spots
+      </div>
+    </div>
+
+    <!-- 24x7 Commuter Security & Helplines Control Bar (Click to Copy/Dial) -->
+    <section class="security-control-bar">
+      <div class="security-bar-header">
+        <div class="security-title">
+          <span>🛡️</span> Mumbai Commuter Safety & Emergency Helpline Center
+        </div>
+        <span class="security-badge">● Click any number to Copy / Dial</span>
+      </div>
+
+      <div class="helplines-grid">
+        <div class="helpline-chip" data-copy="139" title="Click to copy & call RPF">
+          <div class="helpline-left">
+            <span class="helpline-name">Railway Protection (RPF)</span>
+            <span class="helpline-num">139 / 182</span>
+          </div>
+          <span class="helpline-icon">👮</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="1512" title="Click to copy & call GRP">
+          <div class="helpline-left">
+            <span class="helpline-name">Govt Railway Police (GRP)</span>
+            <span class="helpline-num">1512</span>
+          </div>
+          <span class="helpline-icon">🚨</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="103" title="Click to copy & call Women Helpline">
+          <div class="helpline-left">
+            <span class="helpline-name">Women Safety (Nirbhaya)</span>
+            <span class="helpline-num">103 / 1091</span>
+          </div>
+          <span class="helpline-icon">🌸</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="112" title="National Emergency">
+          <div class="helpline-left">
+            <span class="helpline-name">Unified Emergency Police</span>
+            <span class="helpline-num">112</span>
+          </div>
+          <span class="helpline-icon">📞</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="1800220110" title="Overcharging grievance">
+          <div class="helpline-left">
+            <span class="helpline-name">Auto/Taxi Fare Grievance</span>
+            <span class="helpline-num">1800-22-0110</span>
+          </div>
+          <span class="helpline-icon">⚖️</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Station Jump Carousel -->
+    <div class="station-jump-container">
+      <div class="jump-header">
+        <span>⚡</span> Quick Station Hop: Click any station to jump directly
+      </div>
+      <div class="station-jump-carousel" id="station-jump-bar">
+        <button class="station-jump-chip" data-station="dadar">🌺 दादर • Dadar (Hub)</button>
+        <button class="station-jump-chip" data-station="csmt">🏰 CSMT (UNESCO)</button>
+        <button class="station-jump-chip" data-station="churchgate">🏛️ Churchgate (CCG)</button>
+        <button class="station-jump-chip" data-station="bandra">🌊 Bandra (Mannat)</button>
+        <button class="station-jump-chip" data-station="khar-road">☕ Khar Rd (Cafes)</button>
+        <button class="station-jump-chip" data-station="santacruz">✈️ Santacruz (T1 Link)</button>
+        <button class="station-jump-chip" data-station="matunga">🍲 Matunga (Cafe Madras)</button>
+        <button class="station-jump-chip" data-station="sion">🥟 Sion (Guru Kripa)</button>
+        <button class="station-jump-chip" data-station="charni-road">🏖️ Charni Rd / Chowpatty</button>
+        <button class="station-jump-chip" data-station="grant-road">📻 Grant Rd / Chor Bazaar</button>
+        <button class="station-jump-chip" data-station="mahalaxmi">🧺 Mahalaxmi (Dhobi Ghat)</button>
+        <button class="station-jump-chip" data-station="lower-parel">🛍️ Lower Parel</button>
+        <button class="station-jump-chip" data-station="vile-parle">🏖️ Vile Parle / Juhu</button>
+        <button class="station-jump-chip" data-station="andheri">🚝 Andheri (Metro 1)</button>
+        <button class="station-jump-chip" data-station="goregaon">🎬 Goregaon (Film City)</button>
+        <button class="station-jump-chip" data-station="malad">⛴️ Malad (Marve Ferry)</button>
+        <button class="station-jump-chip" data-station="borivali">🌳 Borivali (SGNP)</button>
+        <button class="station-jump-chip" data-station="byculla">🐧 Byculla (Penguins Zoo)</button>
+        <button class="station-jump-chip" data-station="kurla">❄️ Kurla (Marketcity)</button>
+        <button class="station-jump-chip" data-station="ghatkopar">🍛 Ghatkopar (Khau Galli)</button>
+        <button class="station-jump-chip" data-station="thane">⛵ Thane (Upvan Lake)</button>
+        <button class="station-jump-chip" data-station="chembur">🚝 Chembur (Monorail)</button>
+        <button class="station-jump-chip" data-station="vashi">🦩 Vashi (Flamingos)</button>
+        <button class="station-jump-chip" data-station="seawoods">🏬 Seawoods Grand Central</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glass-card">
+        <div class="hero-badge">⚡ Full-Stack Mumbai Local Travel, Fare & Security Navigator</div>
+        <h1 class="hero-title">
+          Mumbai Local <span class="gradient-text">Stations & Last-Mile</span> Explorer
+        </h1>
+        <p class="hero-desc">
+          Plan your Mumbai journey station-by-station across 24 major hubs. Discover 45+ handpicked landmarks, daily commute shortcuts, Pass ROI savings, Irani cafes & hidden Khau Gallis.
+          Get transparent fare breakdowns for <strong>BEST Buses, Metered Autos, Sharing Autos, Kaali-Peeli Taxis</strong>, <strong>Smart Coach Aligner</strong> & <strong>Anti-Scam Protection</strong>.
+        </p>
+
+        <div class="hero-kpi-strip">
+          <div class="hero-kpi-pill">
+            <div class="hero-kpi-val" style="color: #38bdf8;" id="hero-kpi-stations">24</div>
+            <div class="hero-kpi-lbl">Major Stations</div>
+          </div>
+          <div class="hero-kpi-pill">
+            <div class="hero-kpi-val" style="color: #34d399;" id="hero-kpi-places">45</div>
+            <div class="hero-kpi-lbl">Curated Spots</div>
+          </div>
+          <div class="hero-kpi-pill">
+            <div class="hero-kpi-val" style="color: #fbbf24;">6</div>
+            <div class="hero-kpi-lbl">Thematic Trails</div>
+          </div>
+          <div class="hero-kpi-pill">
+            <div class="hero-kpi-val" style="color: #ff4b72;">₹27 / ₹33</div>
+            <div class="hero-kpi-lbl">Auto / Taxi Base</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#tourist-planner" class="btn-view-places" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; text-decoration: none;">
+            <span>🗺️ Newcomer Trip Planner</span>
+          </a>
+          <a href="#daily-commute-tools" class="btn-view-places" style="background: linear-gradient(135deg, #06b6d4, #0284c7); border-color: #38bdf8; text-decoration: none;">
+            <span>⏱️ Daily Commuter Ease</span>
+          </a>
+          <a href="#curated-trails" class="btn-view-places" style="background: linear-gradient(135deg, #ff4b72, #e11d48); border-color: #ff4b72; text-decoration: none;">
+            <span>✨ Curated Bucket Lists</span>
+          </a>
+          <a href="#coach-aligner" class="btn-view-places" style="background: var(--accent-primary); border-color: var(--accent-primary); text-decoration: none;">
+            <span>🧭 Smart Coach Aligner</span>
+          </a>
+          <a href="#scam-shield" class="btn-view-places" style="text-decoration: none;">
+            <span>🛡️ Anti-Scam Meter Auditor</span>
+          </a>
+          <a href="#stations" class="btn-view-places" style="text-decoration: none;">
+            <span>🚉 All 24 Stations</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Line Overview Cards (Clickable to Filter) -->
+      <div class="lines-overview-grid">
+        <div class="line-status-card line-western" data-filter-line="western" title="Click to filter Western Line">
+          <div class="line-info">
+            <h4>Western Line (WR)</h4>
+            <p>Churchgate • Lower Parel • Dadar • Bandra • Vile Parle • Borivali</p>
+          </div>
+          <span class="line-tag" style="color: #ff4b72;">Filter WR</span>
+        </div>
+
+        <div class="line-status-card line-central" data-filter-line="central" title="Click to filter Central Line">
+          <div class="line-info">
+            <h4>Central Line (CR)</h4>
+            <p>CSMT • Dadar • Ghatkopar • Thane • Kalyan</p>
+          </div>
+          <span class="line-tag" style="color: #f59e0b;">Filter CR</span>
+        </div>
+
+        <div class="line-status-card line-harbour" data-filter-line="harbour" title="Click to filter Harbour Line">
+          <div class="line-info">
+            <h4>Harbour Line (HR)</h4>
+            <p>CSMT • Wadala • Chembur • Vashi • Panvel</p>
+          </div>
+          <span class="line-tag" style="color: #06b6d4;">Filter HR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INTERACTIVE SUBWAY ROUTE SCHEMATIC STRIP
+         ========================================== -->
+    <section class="subway-schematic-section" id="subway-schematic">
+      <div class="subway-schematic-header">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            <span>🗺️</span> Mumbai Local Metro & Rail Schematic Network
+          </h3>
+          <p style="font-size: 0.78rem; color: #94a3b8;">Click any station node along the line to jump straight to its last-mile travel guide</p>
+        </div>
+        <span class="security-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">
+          ● Interactive Track Map
+        </span>
+      </div>
+
+      <!-- Western Line Track -->
+      <div class="subway-track-line">
+        <div class="track-line-title" style="color: #ff4b72;">
+          <span>🚆 Western Line (WR)</span>
+          <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 500;">Churchgate ↔ Borivali ↔ Dahanu Road</span>
+        </div>
+        <div class="track-rail-container">
+          <div class="track-station-stop has-data" data-station="churchgate" title="Jump to Churchgate">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Churchgate</span>
+            <span class="track-station-code">CCG</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="charni-road" title="Jump to Charni Road">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Charni Rd</span>
+            <span class="track-station-code">CYR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="grant-road" title="Jump to Grant Road">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Grant Rd</span>
+            <span class="track-station-code">GTR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="mahalaxmi" title="Jump to Mahalaxmi">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Mahalaxmi</span>
+            <span class="track-station-code">MX</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="lower-parel" title="Jump to Lower Parel">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Lower Parel</span>
+            <span class="track-station-code">LP</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="dadar" title="Jump to Dadar Interchange">
+            <span class="track-station-dot" style="border-color: #ff4b72; transform: scale(1.3); background: #fff;"></span>
+            <span class="track-station-name" style="color: #fde68a;">Dadar (Hub)</span>
+            <span class="track-station-code">DDR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="bandra" title="Jump to Bandra">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Bandra</span>
+            <span class="track-station-code">BA</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="khar-road" title="Jump to Khar Road">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Khar Rd</span>
+            <span class="track-station-code">KHAR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="santacruz" title="Jump to Santacruz">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Santacruz</span>
+            <span class="track-station-code">STC</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="vile-parle" title="Jump to Vile Parle">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Vile Parle</span>
+            <span class="track-station-code">VLP</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="andheri" title="Jump to Andheri">
+            <span class="track-station-dot" style="border-color: #ff4b72; transform: scale(1.2);"></span>
+            <span class="track-station-name">Andheri</span>
+            <span class="track-station-code">ADH</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="goregaon" title="Jump to Goregaon">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Goregaon</span>
+            <span class="track-station-code">GMN</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="malad" title="Jump to Malad">
+            <span class="track-station-dot" style="border-color: #ff4b72;"></span>
+            <span class="track-station-name">Malad</span>
+            <span class="track-station-code">MDD</span>
+          </div>
+          <div class="track-connector-bar" style="background: #ff4b72;"></div>
+
+          <div class="track-station-stop has-data" data-station="borivali" title="Jump to Borivali">
+            <span class="track-station-dot" style="border-color: #ff4b72; transform: scale(1.2);"></span>
+            <span class="track-station-name">Borivali</span>
+            <span class="track-station-code">BVI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Central Line Track -->
+      <div class="subway-track-line">
+        <div class="track-line-title" style="color: #f59e0b;">
+          <span>🚆 Central Line (CR)</span>
+          <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 500;">CSMT ↔ Dadar ↔ Matunga ↔ Kurla ↔ Thane</span>
+        </div>
+        <div class="track-rail-container">
+          <div class="track-station-stop has-data" data-station="csmt" title="Jump to CSMT">
+            <span class="track-station-dot" style="border-color: #f59e0b; background: #fff;"></span>
+            <span class="track-station-name">CSMT</span>
+            <span class="track-station-code">CSMT</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="byculla" title="Jump to Byculla">
+            <span class="track-station-dot" style="border-color: #f59e0b;"></span>
+            <span class="track-station-name">Byculla</span>
+            <span class="track-station-code">BY</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="dadar" title="Jump to Dadar CR">
+            <span class="track-station-dot" style="border-color: #f59e0b; transform: scale(1.3); background: #fff;"></span>
+            <span class="track-station-name" style="color: #fde68a;">Dadar (Hub)</span>
+            <span class="track-station-code">DR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="matunga" title="Jump to Matunga">
+            <span class="track-station-dot" style="border-color: #f59e0b;"></span>
+            <span class="track-station-name">Matunga</span>
+            <span class="track-station-code">MTNG</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="sion" title="Jump to Sion">
+            <span class="track-station-dot" style="border-color: #f59e0b;"></span>
+            <span class="track-station-name">Sion</span>
+            <span class="track-station-code">SIN</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="kurla" title="Jump to Kurla">
+            <span class="track-station-dot" style="border-color: #f59e0b;"></span>
+            <span class="track-station-name">Kurla</span>
+            <span class="track-station-code">CLA</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="ghatkopar" title="Jump to Ghatkopar">
+            <span class="track-station-dot" style="border-color: #f59e0b;"></span>
+            <span class="track-station-name">Ghatkopar</span>
+            <span class="track-station-code">GC</span>
+          </div>
+          <div class="track-connector-bar" style="background: #f59e0b;"></div>
+
+          <div class="track-station-stop has-data" data-station="thane" title="Jump to Thane">
+            <span class="track-station-dot" style="border-color: #f59e0b; transform: scale(1.2);"></span>
+            <span class="track-station-name">Thane</span>
+            <span class="track-station-code">TNA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harbour Line Track -->
+      <div class="subway-track-line">
+        <div class="track-line-title" style="color: #06b6d4;">
+          <span>🚆 Harbour Line (HR)</span>
+          <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 500;">CSMT ↔ Wadala ↔ Vashi ↔ Panvel</span>
+        </div>
+        <div class="track-rail-container">
+          <div class="track-station-stop has-data" data-station="csmt" title="Jump to CSMT">
+            <span class="track-station-dot" style="border-color: #06b6d4; background: #fff;"></span>
+            <span class="track-station-name">CSMT</span>
+            <span class="track-station-code">CSMT</span>
+          </div>
+          <div class="track-connector-bar" style="background: #06b6d4;"></div>
+
+          <div class="track-station-stop has-data" data-station="chembur" title="Jump to Chembur">
+            <span class="track-station-dot" style="border-color: #06b6d4;"></span>
+            <span class="track-station-name">Chembur</span>
+            <span class="track-station-code">CMBR</span>
+          </div>
+          <div class="track-connector-bar" style="background: #06b6d4;"></div>
+
+          <div class="track-station-stop has-data" data-station="vashi" title="Jump to Vashi">
+            <span class="track-station-dot" style="border-color: #06b6d4; transform: scale(1.2);"></span>
+            <span class="track-station-name">Vashi</span>
+            <span class="track-station-code">VSH</span>
+          </div>
+          <div class="track-connector-bar" style="background: #06b6d4;"></div>
+
+          <div class="track-station-stop has-data" data-station="seawoods" title="Jump to Seawoods Grand Central">
+            <span class="track-station-dot" style="border-color: #06b6d4; transform: scale(1.2);"></span>
+            <span class="track-station-name">Seawoods</span>
+            <span class="track-station-code">SWDV</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LIVE MUMBAI RAILWAY SIGNBOARD SPOTLIGHT CARDS
+         ========================================== -->
+    <section class="spotlight-section" id="live-station-spotlight">
+      <div class="section-header" style="margin-bottom: 6px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 class="section-title">🚉 Live Mumbai Station Signboards & Famous Highlights</h2>
+          <p class="section-subtitle">Authentic Mumbai railway nameplates with live train headway status, iconic attractions & must-eat dishes right on the dashboard</p>
+        </div>
+        <span class="security-badge" style="background: rgba(250, 204, 21, 0.16); color: #fde047; border-color: rgba(250, 204, 21, 0.45);">
+          <span class="pulse-dot" style="display:inline-block; margin-right:6px;"></span> LIVE MUMBAI PULSE
+        </span>
+      </div>
+
+      <div class="spotlight-filter-bar" id="spotlight-filter-bar">
+        <button class="spotlight-filter-btn active" data-spot-filter="featured">⭐ Top 12 Highlights</button>
+        <button class="spotlight-filter-btn" data-spot-filter="all">🌐 All 24 Station Cards</button>
+        <button class="spotlight-filter-btn" data-spot-filter="western">🔴 Western Line</button>
+        <button class="spotlight-filter-btn" data-spot-filter="central">🟡 Central Line</button>
+        <button class="spotlight-filter-btn" data-spot-filter="harbour">🔵 Harbour Line</button>
+        <button class="spotlight-filter-btn" data-spot-filter="fast">⚡ Fast Train Stops</button>
+        <button class="spotlight-filter-btn" data-spot-filter="food">🍲 Food & Chai Hubs</button>
+      </div>
+
+      <div class="spotlight-cards-grid" id="spotlight-cards-grid">
+        <!-- Populated dynamically with Golden Heritage Station Boards -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         DAILY LIFE EASE: MUMBAI COMMUTER COMMAND CENTER
+         ========================================== -->
+    <section class="daily-ease-section" id="daily-commute-tools">
+      <div class="section-header" style="margin-bottom: 6px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 class="section-title">⏱️ Daily Mumbai Commuter Ease Command Center</h2>
+          <p class="section-subtitle">Solve everyday Mumbai local struggles in seconds: Monthly Pass ROI vs UTS daily tickets, Fast vs Slow train halts & live disruption bypass routes</p>
+        </div>
+        <span class="security-badge" style="background: rgba(56, 189, 248, 0.18); color: #38bdf8; border-color: rgba(56, 189, 248, 0.45);">
+          Everyday Lifesaver Toolkit
+        </span>
+      </div>
+
+      <div class="daily-ease-grid">
+        <!-- Tool 1: Monthly Pass vs UTS Ticket ROI Optimizer -->
+        <div class="daily-tool-card">
+          <div class="daily-tool-title">
+            <span>🎫 Pass vs Daily UTS Optimizer</span>
+            <span style="font-size: 0.7rem; color: #34d399; background: rgba(16, 185, 129, 0.15); padding: 3px 8px; border-radius: 6px;">Save Money</span>
+          </div>
+
+          <div class="control-group">
+            <label style="font-size: 0.74rem; color: #94a3b8; font-weight: 700;">Commute Distance Tier</label>
+            <select id="pass-dist-tier" class="shield-text-input" style="font-size: 0.85rem; padding: 8px 10px; background: rgba(0,0,0,0.4);">
+              <option value="short">Short (1–10 km • e.g. Dadar ↔ Churchgate)</option>
+              <option value="medium" selected>Medium (11–25 km • e.g. Andheri ↔ Churchgate)</option>
+              <option value="long">Long (26–45 km • e.g. Borivali/Thane ↔ Town)</option>
+              <option value="full">Corridor (46+ km • e.g. Virar/Kalyan ↔ Town)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <label style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">Train Class</label>
+              <select id="pass-class-select" class="shield-text-input" style="width: 100%; font-size: 0.82rem; padding: 7px 8px; background: rgba(0,0,0,0.4);">
+                <option value="second">II Class (Ord)</option>
+                <option value="first">I Class (Red)</option>
+                <option value="ac">AC Local</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">Office Days / Mo (<span id="pass-days-val" style="color: #38bdf8;">22</span>)</label>
+              <input type="range" class="glass-slider" id="pass-days-slider" min="5" max="30" value="22" style="margin-top: 8px;">
+            </div>
+          </div>
+
+          <div class="daily-roi-result" id="pass-roi-output">
+            <!-- Populated by JS -->
+          </div>
+
+          <div style="font-size: 0.72rem; color: #94a3b8; background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 6px; line-height: 1.4;">
+            📱 <strong>UTS App Queue-Skip Hack:</strong> Stand 15m+ outside platform tracks OR scan the Station QR Poster on the ticket wall to book instant paperless tickets!
+          </div>
+        </div>
+
+        <!-- Tool 2: Live Fast vs Slow Train Stop Checker -->
+        <div class="daily-tool-card">
+          <div class="daily-tool-title">
+            <span>⚡ Fast vs Slow Stop Checker</span>
+            <span style="font-size: 0.7rem; color: #fde047; background: rgba(250, 204, 21, 0.15); padding: 3px 8px; border-radius: 6px;">Don't Miss Stop</span>
+          </div>
+
+          <div style="font-size: 0.76rem; color: #94a3b8;">
+            Confusion at CSMT / Churchgate / Dadar? Green = <strong>Fast Trains Halt</strong>, Amber = <strong>Board Slow Train Only</strong>. Click any pill to jump!
+          </div>
+
+          <div class="fast-stop-chip-grid" id="fast-stop-checker-grid">
+            <!-- Populated dynamically for all 24 stations -->
+          </div>
+
+          <div style="font-size: 0.74rem; color: #cbd5e1; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); padding: 8px 10px; border-radius: 6px;">
+            ⚠️ <strong>Daily Trap Alert:</strong> Between Dadar & Andheri, many semi-fast trains skip <strong>Lower Parel, Matunga, Sion & Vile Parle</strong> — always check station indicators!
+          </div>
+        </div>
+
+        <!-- Tool 3: Live Line Stuck / Monsoon Disruption Detour Finder -->
+        <div class="daily-tool-card">
+          <div class="daily-tool-title">
+            <span>🌧️ Line Stuck? Instant Detour</span>
+            <span style="font-size: 0.7rem; color: #f87171; background: rgba(239, 68, 68, 0.15); padding: 3px 8px; border-radius: 6px;">Monsoon / Delay</span>
+          </div>
+
+          <div class="control-group">
+            <label style="font-size: 0.74rem; color: #94a3b8; font-weight: 700;">Select Your Bottleneck Corridor</label>
+            <select id="detour-scenario-select" class="shield-text-input" style="font-size: 0.84rem; padding: 8px 10px; background: rgba(0,0,0,0.4);">
+              <option value="cr-sion-kurla">Central Line Waterlogged at Sion / Kurla</option>
+              <option value="wr-andheri-delay">Western Line Delayed at Andheri / Bandra</option>
+              <option value="dadar-chokehold">Dadar Interchange Overcrowded (Peak Rush)</option>
+              <option value="airport-traffic">Western Express Highway Jammed to Airport</option>
+              <option value="sobo-last-train">Late Night Post-11:30 PM South Mumbai Transit</option>
+            </select>
+          </div>
+
+          <div class="detour-route-box" id="detour-route-output">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div style="font-size: 0.74rem; color: #34d399; display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <span>🌊 Daily High-Tide Monsoon Precaution</span>
+            <button class="spotlight-filter-btn" id="copy-detour-btn" style="padding: 4px 10px; font-size: 0.7rem;">📋 Copy Detour</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FIRST-TIME MUMBAI VISITOR SMART TRIP PLANNER
+         Built especially for newcomers who know zero about Mumbai
+         ========================================== -->
+    <section class="tourist-planner-section" id="tourist-planner">
+      <div class="section-header" style="margin-bottom: 6px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 class="section-title">🗺️ First-Time Mumbai Visitor Smart Trip Planner</h2>
+          <p class="section-subtitle">New to Mumbai and confused where to start? Answer 4 quick choices below to get a minute-by-minute train, bus, auto/taxi, food & budget blueprint!</p>
+        </div>
+        <span class="security-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.45);">
+          🌟 Zero Mumbai Knowledge Needed
+        </span>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Left Controls Card -->
+        <div class="planner-controls">
+          <div>
+            <span class="planner-group-lbl">1. Where are you arriving / staying?</span>
+            <select id="planner-hub-select" class="shield-text-input" style="width: 100%; font-size: 0.86rem; padding: 9px 12px; background: rgba(0,0,0,0.45);">
+              <option value="sobo">🏰 South Mumbai (CSMT / Churchgate / Colaba)</option>
+              <option value="bandra">🌊 Bandra / Khar / Dadar (Central & West Hub)</option>
+              <option value="airport">✈️ Andheri / Santacruz (Airport & Suburbs)</option>
+              <option value="eastern">⛵ Thane / Navi Mumbai / Ghatkopar (East)</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="planner-group-lbl">2. How much time do you have?</span>
+            <div class="planner-option-pills" id="planner-duration-pills">
+              <button class="planner-pill-btn" data-plan-days="0.5">⏱️ Half Day (5 hrs)</button>
+              <button class="planner-pill-btn active" data-plan-days="1">☀️ 1 Full Day</button>
+              <button class="planner-pill-btn" data-plan-days="2">🗓️ 2 Days (Classic)</button>
+              <button class="planner-pill-btn" data-plan-days="3">🌟 3 Days (Complete)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="planner-group-lbl">3. Who is traveling with you?</span>
+            <div class="planner-option-pills" id="planner-group-pills">
+              <button class="planner-pill-btn" data-plan-group="solo">🎒 Solo Explorer</button>
+              <button class="planner-pill-btn active" data-plan-group="family">👨‍👩‍👧‍👦 Family (Kids/Elders)</button>
+              <button class="planner-pill-btn" data-plan-group="couple">🌅 Couple / Sunsets</button>
+              <button class="planner-pill-btn" data-plan-group="friends">🍛 Friends & Foodies</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="planner-group-lbl">4. Travel Style & Budget Tier</span>
+            <div class="planner-option-pills" id="planner-budget-pills">
+              <button class="planner-pill-btn" data-plan-budget="saver" style="flex: 1 1 30%;">💰 Budget (II Class + BEST ₹10)</button>
+              <button class="planner-pill-btn active" data-plan-budget="balanced" style="flex: 1 1 30%;">⚖️ Balanced (Local + Meter Auto/Taxi)</button>
+              <button class="planner-pill-btn" data-plan-budget="comfort" style="flex: 1 1 30%;">❄️ Comfort (AC Local + Metro + Cab)</button>
+            </div>
+          </div>
+
+          <button class="btn-view-places" id="planner-copy-itinerary-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #6366f1, #4f46e5); border-color: #818cf8; padding: 11px 16px; margin-top: auto;">
+            <span>📋 Copy Complete Step-by-Step Plan (WhatsApp Ready)</span>
+          </button>
+        </div>
+
+        <!-- Right Generated Blueprint Card -->
+        <div class="planner-output-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <div style="font-size: 0.72rem; font-weight: 800; color: #38bdf8; text-transform: uppercase;" id="planner-plan-subtitle">
+                PERSONALIZED 1-DAY FAMILY BLUEPRINT
+              </div>
+              <h3 style="font-size: 1.25rem; font-weight: 900; color: #fff; margin-top: 2px;" id="planner-plan-title">
+                The Golden Heritage, Sea Breeze & Devotion Loop
+              </h3>
+            </div>
+            <span style="font-size: 0.74rem; background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4); padding: 4px 10px; border-radius: 6px; font-weight: 800;" id="planner-best-pass">
+              🎫 Recommended: Aqua Pass / UTS QR + Meter Taxi
+            </span>
+          </div>
+
+          <!-- Dynamic Trip Cost & Logistics Summary Strip -->
+          <div class="planner-cost-strip" id="planner-cost-strip">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Day Tabs -->
+          <div class="planner-day-tabs" id="planner-day-tabs">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Chronological Step-by-Step Cards -->
+          <div class="planner-stops-list" id="planner-stops-list">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Tailored First-Timer Survival Golden Rules -->
+          <div class="planner-survival-card" id="planner-survival-card">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CURATED THEMATIC TRAILS (INTERESTING ORDER)
+         ========================================== -->
+    <section class="curated-trails-section" id="curated-trails">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <div>
+          <h2 class="section-title">✨ Curated Thematic Trails & Mumbai Bucket Lists</h2>
+          <p class="section-subtitle">Experience Mumbai in structured, time-optimized itineraries crafted by local commuters</p>
+        </div>
+        <span class="security-badge" style="background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.5);">
+          6 Signature Experiences
+        </span>
+      </div>
+
+      <!-- Trails Tabs -->
+      <div class="trails-nav-tabs" id="trails-tabs-bar">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Trail Content Panel -->
+      <div id="trail-active-panel">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         KILLER FEATURE: SMART COACH ALIGNER & BRIDGE COMPASS
+         ========================================== -->
+    <section class="coach-aligner-section" id="coach-aligner">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div>
+          <h2 class="section-title">🧭 Smart Coach Aligner & Platform Bridge Compass</h2>
+          <p class="section-subtitle">
+            Never walk 400m against rush-hour crowds again! Find which exact coach & platform pole to board so you step out directly opposite your connecting bridge or exit
+          </p>
+        </div>
+        <span class="security-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.5);">
+          Crowd Bypass Engine
+        </span>
+      </div>
+
+      <div class="coach-aligner-grid">
+        <!-- Station & Goal Selector Card -->
+        <div class="coach-selector-card">
+          <div>
+            <label style="font-size: 0.74rem; font-weight: 800; color: #94a3b8; text-transform: uppercase;">1. Destination Station</label>
+            <select id="coach-select-station" class="shield-text-input" style="width: 100%; margin-top: 6px; background: rgba(0,0,0,0.4); color: #fff;">
+              <option value="dadar">Dadar (WR ↔ CR Interchange)</option>
+              <option value="churchgate">Churchgate (WR Terminus)</option>
+              <option value="bandra">Bandra (Queen of Suburbs)</option>
+              <option value="csmt">CSMT (Central Line Terminus)</option>
+              <option value="andheri">Andheri (WR ↔ Metro 1)</option>
+              <option value="borivali">Borivali (SGNP National Park)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 0.74rem; font-weight: 800; color: #94a3b8; text-transform: uppercase;">2. Where do you want to exit / transfer?</label>
+            <select id="coach-select-goal" class="shield-text-input" style="width: 100%; margin-top: 6px; background: rgba(0,0,0,0.4); color: #fff;">
+              <!-- Options populated by app.js -->
+            </select>
+          </div>
+
+          <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px;">
+            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">DOOR ARRIVAL SIDE:</div>
+            <div id="coach-door-side-display" style="font-size: 0.95rem; font-weight: 800; color: #38bdf8; margin-top: 2px;">
+              Door Opens: LEFT on PF 1, 3, 5; RIGHT on PF 2, 4
+            </div>
+          </div>
+
+          <div style="background: rgba(16, 185, 129, 0.1); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.78rem; color: #a7f3d0;" id="coach-insider-hack">
+            Boarding coach #7 steps you out right in front of FOB #3 stairs to CR! Saves 8 minutes of pushing through crowds.
+          </div>
+        </div>
+
+        <!-- 12-Car Train Visual Schematic -->
+        <div class="coach-visual-train-track">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.85rem; font-weight: 800; color: #f1f5f9;">
+              🚆 12-Car Mumbai Local Train Layout (Front to Rear)
+            </span>
+            <span style="font-size: 0.72rem; color: #34d399; font-weight: 700;" id="coach-pole-indicator">
+              📍 Stand at Platform Pole Markers: 11 to 14
+            </span>
+          </div>
+
+          <!-- Coach boxes row -->
+          <div class="train-coaches-row" id="train-coaches-container">
+            <!-- Rendered dynamically with 12 cars -->
+          </div>
+
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.7rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 10px; height: 10px; background: rgba(52, 211, 153, 0.8); border-radius: 2px;"></span>
+              <span>Optimal Exit Coaches</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 10px; height: 10px; border: 1px solid #f472b6; border-radius: 2px;"></span>
+              <span>Ladies Compartment</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 10px; height: 10px; border: 1px solid #fbbf24; border-radius: 2px;"></span>
+              <span>First Class (FC)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         KILLER FEATURE: 1-CLICK RTO REFUSAL LEGAL GENERATOR
+         ========================================== -->
+    <section class="rto-generator-section" id="rto-shield">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div>
+          <h2 class="section-title" style="color: #fca5a5;">⚖️ 1-Click RTO Anti-Refusal & Overcharging Grievance Shield</h2>
+          <p class="section-subtitle" style="color: #fecaca;">Auto/Taxi driver refusing to go, or demanding flat fare without meter? Generate an official Section 178 legal complaint instantly</p>
+        </div>
+        <span class="security-badge" style="background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5);">
+          Section 178 MV Act
+        </span>
+      </div>
+
+      <div class="rto-grid">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label style="font-size: 0.74rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase;">Vehicle Registration Number (e.g. MH02CB1234)</label>
+            <input type="text" id="rto-input-veh-no" class="shield-text-input" placeholder="MH-02-AB-1234" value="MH-02-BT-4821" style="width: 100%; margin-top: 4px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.08em;">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 0.74rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase;">Violation Type</label>
+              <select id="rto-select-violation" class="shield-text-input" style="width: 100%; margin-top: 4px;">
+                <option value="refusal">Refusal to Ply (Section 178)</option>
+                <option value="overcharging">Flat Fare / Refusal to use Meter</option>
+                <option value="tamperedMeter">Fast / Tampered Electronic Meter</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.74rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase;">Location / Station</label>
+              <input type="text" id="rto-input-location" class="shield-text-input" value="Bandra West Station Auto Rank" style="width: 100%; margin-top: 4px;">
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size: 0.74rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase;">Target Destination Refused</label>
+            <input type="text" id="rto-input-destination" class="shield-text-input" value="Bandra Bandstand (Mannat)" style="width: 100%; margin-top: 4px;">
+          </div>
+
+          <div style="font-size: 0.75rem; color: #fca5a5; line-height: 1.4;">
+            💡 <em>Commuter Hack:</em> Just clicking "Show Legal Notice to Driver" makes 90% of drivers turn on the meter immediately!
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="rto-output-box" id="rto-formatted-complaint">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+            <button class="btn-emergency-sos" id="rto-send-whatsapp-btn" style="flex: 1; justify-content: center; background: #15803d; border-color: #22c55e;">
+              <span>💬</span> Send to Mumbai Traffic Police (+91 84549 99999)
+            </button>
+            <button class="btn-view-places" id="rto-copy-complaint-btn" style="flex: 1; justify-content: center;">
+              <span>📋</span> Copy Legal Complaint
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         KILLER FEATURE: ANTI-SCAM METER AUDITOR
+         ========================================== -->
+    <section class="scam-shield-section" id="scam-shield">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div>
+          <h2 class="section-title">🛡️ Mumbai Scam-Shield: Anti-Tampered Meter Auditor</h2>
+          <p class="section-subtitle">Never get fleeced by rogue drivers! Audit any Auto or Taxi meter reading against official MMRTA gazette rates</p>
+        </div>
+        <span class="security-badge" style="background: rgba(99, 102, 241, 0.25); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.5);">
+          Govt Tariff Gazette 2026
+        </span>
+      </div>
+
+      <div class="scam-shield-grid">
+        <!-- Controls -->
+        <div class="scam-shield-inputs">
+          <div class="shield-input-row">
+            <label>Vehicle Type</label>
+            <div style="display: flex; gap: 8px;">
+              <button class="toggle-chip active" id="shield-mode-auto">🛺 Auto Rickshaw (Suburbs)</button>
+              <button class="toggle-chip" id="shield-mode-taxi">🚕 Kaali Peeli Taxi</button>
+            </div>
+          </div>
+
+          <div class="shield-input-row">
+            <label>Distance Driven (km) according to your Google Maps / GPS</label>
+            <input type="number" id="shield-input-km" class="shield-text-input" value="3.5" min="0.5" max="50" step="0.5">
+          </div>
+
+          <div class="shield-input-row">
+            <label>Meter Fare shown on driver's electronic meter (₹)</label>
+            <input type="number" id="shield-input-charged" class="shield-text-input" value="65" min="10" max="1500" step="1">
+          </div>
+
+          <div class="shield-input-row">
+            <label>Travel Time Surcharge</label>
+            <button class="toggle-chip" id="shield-toggle-night">🌙 Night Fare (12:00 AM - 5:00 AM) +25%</button>
+          </div>
+        </div>
+
+        <!-- Audit Result Box -->
+        <div class="scam-audit-result-box">
+          <div>
+            <!-- Authentic Digital Amber LCD Meter Box -->
+            <div class="lcd-meter-housing">
+              <div class="lcd-meter-brand">
+                <span class="lcd-brand-text">MMRTA CERTIFIED TARIFF METER • MODEL 2026</span>
+                <span class="lcd-pulse-led" title="Meter Calibrated"></span>
+              </div>
+              <div class="lcd-screen-glass">
+                <div class="lcd-cell">
+                  <div class="lcd-label">FARE (₹)</div>
+                  <div class="lcd-digits" id="lcd-meter-fare">063</div>
+                </div>
+                <div class="lcd-cell">
+                  <div class="lcd-label">KM / TARIFF</div>
+                  <div class="lcd-digits small" id="lcd-meter-km">03.5 KM</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="shield-audit-badge" class="audit-status-badge status-genuine" style="margin-top: 14px;">
+              <span>✅</span> GENUINE LEGAL METER FARE
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+              <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 700;">GOVT LEGAL TARIFF</div>
+                <div style="font-size: 1.6rem; font-weight: 900; color: #34d399;" id="shield-legal-fare">₹63</div>
+                <div style="font-size: 0.7rem; color: #64748b;" id="shield-legal-formula">₹27 base + (2.0 km × ₹18.22)</div>
+              </div>
+
+              <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px;">
+                <div style="font-size: 0.74rem; color: #94a3b8; font-weight: 700;">DRIVER DISPLAYED</div>
+                <div style="font-size: 1.6rem; font-weight: 900; color: #fff;" id="shield-driver-fare">₹65</div>
+                <div style="font-size: 0.7rem; color: #64748b;" id="shield-diff-text">Difference: +₹2 (Normal rounding)</div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px;" id="shield-verdict-desc">
+              Meter reading matches official MMRTA rate chart within normal rounding margins. Safe to pay!
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-view-places" id="shield-copy-report-btn">
+              <span>📋 Copy Audit Summary</span>
+            </button>
+            <a href="tel:1800220110" class="btn-emergency-sos" style="text-decoration: none; padding: 8px 16px;">
+              <span>⚖️ Report Overcharging (1800-22-0110)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Analytics Section (6 Interactive Charts with Chart.js) -->
+    <section class="analytics-section" id="analytics">
+      <div class="section-header" style="flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h2 class="section-title">📊 Visual Analytics & Commuter Intelligence</h2>
+          <p class="section-subtitle">Filter by railway line to explore live fares, footfall vs security scores, crowd peaks & attraction categories</p>
+        </div>
+        <div class="analytics-filter-bar" id="analytics-line-filters">
+          <button class="analytics-filter-btn active" data-analytics-line="all">🌐 All Network</button>
+          <button class="analytics-filter-btn" data-analytics-line="western">Western (WR)</button>
+          <button class="analytics-filter-btn" data-analytics-line="central">Central (CR)</button>
+          <button class="analytics-filter-btn" data-analytics-line="harbour">Harbour (HR)</button>
+        </div>
+      </div>
+
+      <div class="analytics-grid-6">
+        <!-- Chart 1: Average Fare Comparison (Bar Chart) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>💰 Transit Fare: Solo vs Family of 4</span>
+          </div>
+          <div class="chart-box-desc">Comparing typical 2.5 km last-mile trip costs from station</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="fare-comparison-bar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Category Distribution (Doughnut Chart) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>🏖️ Attraction Category Breakdown</span>
+          </div>
+          <div class="chart-box-desc" id="cat-chart-desc">Distribution across Beaches, Heritage, Food, Nature & Shopping</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="category-doughnut-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 3: Peak Hours & Crowd Heatmap (Area Line Chart) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>⏰ Peak Hours & Station Crowd Density Index</span>
+          </div>
+          <div class="chart-box-desc">Crowd surge across the day (Safe hours for family & seniors: 11 AM - 4 PM)</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="crowd-heatmap-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: Station Safety & Infrastructure (Radar Chart) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>🛡️ Station Safety & Infrastructure Radar</span>
+          </div>
+          <div class="chart-box-desc">CCTV, GRP Police Presence, Lighting & Women Safety compared</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="station-safety-radar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 5: Daily Footfall vs Station Security Matrix (Combo Bar + Line) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>🚉 Daily Commuter Footfall vs Safety Rating</span>
+          </div>
+          <div class="chart-box-desc" id="footfall-chart-desc">Daily passenger load (Lakhs) overlaid with GRP/CCTV security score (/10)</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="footfall-security-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 6: Distance vs Savings Mode Efficiency (Polar / Bubble Curve) -->
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span>📈 Network Attractions & Zone Coverage Map</span>
+          </div>
+          <div class="chart-box-desc">Spot density & free-to-visit attraction share across Mumbai zones</div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="line-coverage-polar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Fare & Family Calculator Section -->
+    <section class="calculator-section" id="calculator">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧮 Interactive Transit & Family Fare Simulator</h2>
+          <p class="section-subtitle">Drag sliders to visually simulate BEST Bus, Sharing Auto/Taxi, Meter Auto, Kaali Peeli Taxi & App Cabs in real time</p>
+        </div>
+      </div>
+
+      <div class="calc-container">
+        <!-- Controls + Live Chart -->
+        <div class="calc-controls">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Distance from Station</span>
+              <span id="calc-dist-val">2.5 km</span>
+            </div>
+            <input type="range" class="glass-slider" id="calc-distance" min="0.5" max="10" step="0.5" value="2.5">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Number of Passengers</span>
+              <span id="calc-pax-val">4 Persons</span>
+            </div>
+            <input type="range" class="glass-slider" id="calc-passengers" min="1" max="6" step="1" value="4">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Zone & Time Options</div>
+            <div class="calc-toggles">
+              <button class="toggle-chip" id="toggle-south-mumbai">
+                🏛️ South Mumbai (Taxi Only Zone)
+              </button>
+              <button class="toggle-chip" id="toggle-night">
+                🌙 Night Travel (12am - 5am +25%)
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-Time Calculator Chart.js -->
+          <div class="calc-live-chart-box">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #cbd5e1; margin-bottom: 8px; display: flex; justify-content: space-between;">
+              <span>📊 Live Cost Comparison (Total Group ₹ vs Per Person ₹)</span>
+              <span style="color: #38bdf8;">Real-Time</span>
+            </div>
+            <div class="calc-live-chart-wrapper">
+              <canvas id="calc-live-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Display Panel -->
+        <div class="calc-results-card">
+          <!-- Recommendation Banner -->
+          <div class="calc-recommendation-banner">
+            <div class="rec-title">⭐ Optimal Recommendation</div>
+            <div class="rec-mode" id="calc-rec-mode">🛺 Meter Auto Rickshaw (₹45 Total)</div>
+            <div class="rec-tip" id="calc-rec-tip">Taking 1 Auto Rickshaw saves ₹35 compared to 4 sharing tickets!</div>
+          </div>
+
+          <!-- Fare Breakdown Table -->
+          <div class="fares-breakdown-table">
+            <div class="fare-row">
+              <div class="fare-mode-name">🚌 BEST Bus <span id="calc-bus-note" style="font-size: 0.72rem; color: #94a3b8;"></span></div>
+              <div class="fare-cost" id="calc-fare-bus">₹40</div>
+            </div>
+
+            <div class="fare-row">
+              <div class="fare-mode-name">👥 Sharing Auto / Taxi <span id="calc-share-note" style="font-size: 0.72rem; color: #94a3b8;"></span></div>
+              <div class="fare-cost" id="calc-fare-sharing">₹80</div>
+            </div>
+
+            <div class="fare-row best" id="calc-row-auto">
+              <div class="fare-mode-name">🛺 Meter Auto Rickshaw <span id="calc-auto-note" style="font-size: 0.72rem; color: #94a3b8;"></span></div>
+              <div class="fare-cost" id="calc-fare-auto">₹90</div>
+            </div>
+
+            <div class="fare-row">
+              <div class="fare-mode-name">🚕 Kaali Peeli Taxi <span id="calc-taxi-note" style="font-size: 0.72rem; color: #94a3b8;"></span></div>
+              <div class="fare-cost" id="calc-fare-taxi">₹55</div>
+            </div>
+
+            <div class="fare-row">
+              <div class="fare-mode-name">📱 App Cab (Uber/Ola AC) <span id="calc-cab-note" style="font-size: 0.72rem; color: #94a3b8;"></span></div>
+              <div class="fare-cost" id="calc-fare-cab">₹145</div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+            <button class="btn-view-places" id="btn-share-calc-plan">
+              <span>💬 Copy WhatsApp Group Summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Line Filter Bar -->
+    <div class="filter-bar-container" id="stations">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search station (Bandra, Dadar, Juhu, CSMT) or attraction (Marine Drive, Kanheri, Prithvi)..." />
+      </div>
+
+      <div class="line-pills">
+        <button class="line-btn active" data-line="all">
+          <span>🌐</span> All Lines
+        </button>
+        <button class="line-btn western" data-line="western">
+          <span style="color: #ff4b72;">●</span> Western Line
+        </button>
+        <button class="line-btn central" data-line="central">
+          <span style="color: #f59e0b;">●</span> Central Line
+        </button>
+        <button class="line-btn harbour" data-line="harbour">
+          <span style="color: #06b6d4;">●</span> Harbour Line
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-pills">
+      <button class="cat-btn active" data-category="all">✨ All Categories</button>
+      <button class="cat-btn" data-category="Beach">🏖️ Beach & Seaface</button>
+      <button class="cat-btn" data-category="Heritage">🏛️ Heritage & Architecture</button>
+      <button class="cat-btn" data-category="Food">🍛 Street Food & Cafes</button>
+      <button class="cat-btn" data-category="Spiritual">🛕 Temples & Spiritual</button>
+      <button class="cat-btn" data-category="Nature">🌳 Nature & National Park</button>
+      <button class="cat-btn" data-category="Shopping">🛍️ Shopping & Markets</button>
+    </div>
+
+    <!-- Stations & Attractions Grid -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🚉 Stations & Nearby Attractions Directory</h2>
+          <p class="section-subtitle">Select any spot to view walking, bus, auto, sharing taxi, security rating and family fare plans</p>
+        </div>
+      </div>
+
+      <div class="stations-grid" id="stations-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Official All-Modes 2026 Current Fare Matrix (MMRTA, BEST, Metro, Monorail, Railways) -->
+    <section class="hero-glass-card" id="current-rates-matrix" style="margin-top: 40px; padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+        <h3 style="font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 8px;">
+          <span>🧾</span> Official Current Mumbai Transit Tariff Chart (2026 Revised)
+        </h3>
+        <span class="security-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.45);">
+          MMRTA Sept 2026 & BEST Current Rates
+        </span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(250, 204, 21, 0.06); border: 1px solid rgba(250, 204, 21, 0.28); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #fde047; font-size: 1.05rem; margin-bottom: 4px;">🛺 Auto Rickshaw (MMRTA Sept 2026)</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹27 <span style="font-size: 0.78rem; color: #94a3b8;">min (1.5 km)</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; line-height: 1.45;">
+            Subsequent: <strong>₹18.22 / km</strong><br/>
+            Night (12am–5am): <strong>+25% (₹34 min)</strong><br/>
+            Valid: Bandra / Sion Northwards.
+          </p>
+        </div>
+
+        <div style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.28); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #fbbf24; font-size: 1.05rem; margin-bottom: 4px;">🚕 Kaali-Peeli Taxi (MMRTA Sept 2026)</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹33 <span style="font-size: 0.78rem; color: #94a3b8;">min (1.5 km)</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; line-height: 1.45;">
+            Subsequent: <strong>₹21.90 / km</strong><br/>
+            Night (12am–5am): <strong>+25% (₹41 min)</strong><br/>
+            Cool Cab AC min: ₹40. Valid all over Mumbai.
+          </p>
+        </div>
+
+        <div style="background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.28); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #f87171; font-size: 1.05rem; margin-bottom: 4px;">🚌 BEST Bus (Non-AC & AC)</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹10 / ₹12 <span style="font-size: 0.78rem; color: #94a3b8;">min (up to 5 km)</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; line-height: 1.45;">
+            <strong>Non-AC:</strong> ₹10 min • <strong>AC Bus:</strong> ₹12 min<br/>
+            <strong>Daily Pass:</strong> ₹75 • <strong>Monthly Pass:</strong> ₹1,800<br/>
+            Half ticket (ages 5–12) available on Chalo App.
+          </p>
+        </div>
+
+        <div style="background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.28); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #22d3ee; font-size: 1.05rem; margin-bottom: 4px;">🚝 Mumbai Metro & Monorail</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹10 – ₹80 <span style="font-size: 0.78rem; color: #94a3b8;">distance slab</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; line-height: 1.45;">
+            <strong>Line 1 (Blue):</strong> ₹10–₹40 • <strong>2A/7:</strong> ₹10–₹80<br/>
+            <strong>Aqua Line 3:</strong> ₹10–₹70 (₹210 1-Day Pass)<br/>
+            <strong>Monorail:</strong> ₹10–₹30 • NCMC 10% Smart Card off.
+          </p>
+        </div>
+
+        <div style="background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.22); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #38bdf8; font-size: 1.05rem; margin-bottom: 4px;">🚆 Local Train: II Class (Ord)</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹5 – ₹20 <span style="font-size: 0.78rem; color: #94a3b8;">/ trip</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px;">Most economical transit in the world. Monthly UTS pass: ₹100 – ₹315.</p>
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.22); padding: 16px; border-radius: 12px;">
+          <div style="font-weight: 800; color: #10b981; font-size: 1.05rem; margin-bottom: 4px;">❄️ First Class & AC Local</div>
+          <div style="font-size: 1.4rem; font-weight: 900; color: #fff;">₹50 / ₹65 <span style="font-size: 0.78rem; color: #94a3b8;">min fare</span></div>
+          <p style="font-size: 0.78rem; color: #cbd5e1; margin-top: 6px;"><strong>First Class:</strong> ₹50–₹145 • <strong>AC Local:</strong> ₹65–₹210 (Automatic doors & vestibuled AC).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Footer -->
+    <footer class="app-footer" style="margin-bottom: 64px;">
+      <p style="font-size: 0.92rem; color: #e2e8f0; font-weight: 700;">Made with ❤️ for Mumbai Travelers &amp; Local Commuters • Aamchi Safar Glassmorphic Explorer</p>
+      <p style="margin-top: 6px; color: #64748b;">Fares verified with Sept 2026 MMRTA, BEST &amp; Mumbai Metro guidelines.</p>
+    </footer>
+
+  </div>
+
+  <!-- Floating Quick Glass Dock -->
+  <nav class="floating-nav-dock" id="floating-nav-dock" aria-label="Quick section navigator">
+    <a href="#" class="dock-link-btn">⬆️ Top</a>
+    <a href="#live-station-spotlight" class="dock-link-btn">🚉 Signboards</a>
+    <a href="#tourist-planner" class="dock-link-btn">🗺️ Planner</a>
+    <a href="#daily-commute-tools" class="dock-link-btn">⏱️ Daily Ease</a>
+    <a href="#scam-shield" class="dock-link-btn">🛡️ Scam Shield</a>
+    <a href="#stations" class="dock-link-btn">📍 24 Stations</a>
+  </nav>
+
+  <!-- Place & Transit Detail Modal Drawer -->
+  <div class="modal-overlay" id="place-modal">
+    <div class="modal-glass-container">
+      <button class="modal-close-btn" id="modal-close-btn">✕</button>
+
+      <!-- Hero Banner -->
+      <div class="modal-hero-banner">
+        <img src="" id="modal-hero-img" alt="Attraction" class="modal-hero-img" />
+        <div class="modal-hero-overlay"></div>
+        <div class="modal-hero-info">
+          <div class="modal-place-title" id="modal-place-title">Marine Drive</div>
+          <div class="modal-place-station" id="modal-station-name">Churchgate Station (Western Line) • 0.8 km from station</div>
+        </div>
+      </div>
+
+      <div class="modal-content-body">
+        <!-- Tags -->
+        <div class="modal-tags" id="modal-tags-container"></div>
+
+        <!-- Security Advisory Box inside Modal -->
+        <div id="modal-security-box"></div>
+
+        <!-- Description -->
+        <p id="modal-desc" style="font-size: 0.95rem; color: #e2e8f0; line-height: 1.6; margin-bottom: 12px;"></p>
+        <p id="modal-why-visit" style="font-size: 0.88rem; color: #94a3b8; font-style: italic; margin-bottom: 24px;"></p>
+
+        <!-- Transit Navigation Tabs -->
+        <div style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+          <span>🗺️ Last-Mile Transit Options from Station</span>
+          <button class="btn-view-places" id="modal-copy-plan-btn" style="padding: 6px 12px; font-size: 0.75rem;">
+            <span>📋 Copy Trip Plan</span>
+          </button>
+        </div>
+
+        <div class="modal-transit-tabs">
+          <button class="modal-tab-btn active" data-tab="walking">🚶 Walking</button>
+          <button class="modal-tab-btn" data-tab="bus">🚌 BEST Bus</button>
+          <button class="modal-tab-btn" data-tab="auto">🛺 Meter Auto</button>
+          <button class="modal-tab-btn" data-tab="sharing">👥 Sharing Transit</button>
+          <button class="modal-tab-btn" data-tab="taxi">🚕 Taxi / Cabs</button>
+          <button class="modal-tab-btn" data-tab="family">👨‍👩‍👧‍👦 Family Savings</button>
+        </div>
+
+        <!-- Tab Panes -->
+        <div class="tab-pane active" id="tab-walking"></div>
+        <div class="tab-pane" id="tab-bus"></div>
+        <div class="tab-pane" id="tab-auto"></div>
+        <div class="tab-pane" id="tab-sharing"></div>
+        <div class="tab-pane" id="tab-taxi"></div>
+        <div class="tab-pane" id="tab-family"></div>
+
+        <!-- Modal Chart.js Comparison Box -->
+        <div class="modal-chart-box">
+          <div style="font-size: 0.92rem; font-weight: 700; color: #f1f5f9; margin-bottom: 4px;">
+            📊 Transit Fare vs Travel Time Comparison
+          </div>
+          <div style="font-size: 0.76rem; color: #94a3b8; margin-bottom: 12px;">
+            Blue bars show total fare (₹), light-blue line indicates transit duration in minutes
+          </div>
+          <div class="modal-chart-wrapper">
+            <canvas id="modal-fare-chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS Emergency Modal -->
+  <div class="modal-overlay" id="sos-modal">
+    <div class="sos-modal-container">
+      <button class="modal-close-btn" id="close-sos-modal-btn">✕</button>
+      <div class="sos-header">
+        <div class="sos-icon">🚨</div>
+        <div>
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff;">Mumbai Railway Emergency SOS</h2>
+          <p style="font-size: 0.78rem; color: #f87171;">Instant direct access to security control rooms</p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 20px;">
+        If you feel unsafe or notice an emergency on any Mumbai local train or platform, connect immediately:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+        <div class="helpline-chip" data-copy="139" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5);">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">Dial 139 - RPF All India Security</div>
+            <div style="font-size: 0.74rem; color: #fca5a5;">Available 24x7 in Hindi, Marathi & English (Click to copy)</div>
+          </div>
+          <span style="font-size: 1.5rem;">📞</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="1512" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.5);">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">Dial 1512 - GRP Police Control Room</div>
+            <div style="font-size: 0.74rem; color: #c7d2fe;">Government Railway Police quick squad dispatch</div>
+          </div>
+          <span style="font-size: 1.5rem;">👮</span>
+        </div>
+
+        <div class="helpline-chip" data-copy="103" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5);">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">Dial 103 - Nirbhaya Women Safety</div>
+            <div style="font-size: 0.74rem; color: #a7f3d0;">Dedicated women protection mobile patrolling</div>
+          </div>
+          <span style="font-size: 1.5rem;">🌸</span>
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 8px; font-size: 0.78rem; color: #94a3b8; text-align: center;">
+        💡 You can also pull the red emergency alarm chain located above train doors to stop the train at the nearest platform.
+      </div>
+    </div>
+  </div>
+
+  <!-- Data and Application Script -->
+  <script src="js/mumbaiData.js?v=pratyush2026"></script>
+  <script src="js/app.js?v=pratyush2026"></script>
+</body>
+</html>

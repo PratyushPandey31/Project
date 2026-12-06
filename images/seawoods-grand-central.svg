@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="blueHour" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050b18"/>
+      <stop offset="55%" stop-color="#0c2442"/>
+      <stop offset="100%" stop-color="#164e63"/>
+    </linearGradient>
+    <linearGradient id="glassTower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#blueHour)"/>
+  <!-- Sleek Transit-Oriented Mall & Towers -->
+  <rect x="110" y="95" width="210" height="390" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="880" y="110" width="210" height="375" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M260 485 L340 210 L860 210 L940 485 Z" fill="url(#glassTower)" stroke="#38bdf8" stroke-width="3"/>
+  <!-- Glass Truss Grid -->
+  <g stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="2">
+    <line x1="340" y1="280" x2="860" y2="280"/><line x1="315" y1="350" x2="885" y2="350"/><line x1="285" y1="420" x2="915" y2="420"/>
+    <line x1="450" y1="210" x2="420" y2="485"/><line x1="600" y1="210" x2="600" y2="485"/><line x1="750" y1="210" x2="780" y2="485"/>
+  </g>
+  <!-- Illuminated Elevated Railway Track & Sleek Harbour Train -->
+  <rect y="485" width="1200" height="190" fill="#070c17"/>
+  <rect x="0" y="485" width="1200" height="10" fill="#334155"/>
+  <!-- Streamlined Train Silhouette -->
+  <rect x="330" y="438" width="540" height="46" rx="12" fill="#e2e8f0"/>
+  <rect x="330" y="460" width="540" height="10" fill="#06b6d4"/>
+  <g fill="#0f172a">
+    <rect x="355" y="446" width="52" height="14" rx="3"/><rect x="422" y="446" width="52" height="14" rx="3"/>
+    <rect x="489" y="446" width="52" height="14" rx="3"/><rect x="556" y="446" width="52" height="14" rx="3"/>
+    <rect x="623" y="446" width="52" height="14" rx="3"/><rect x="690" y="446" width="52" height="14" rx="3"/>
+    <rect x="757" y="446" width="52" height="14" rx="3"/>
+  </g>
+  <circle cx="342" cy="472" r="5" fill="#fef08a"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1128"/>
+      <stop offset="100%" stop-color="#1e295e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="600" cy="320" r="360" fill="url(#glow)"/>
+  
+        <polygon points="480,480 515,170 550,480" fill="#1e293b" stroke="#93c5fd" stroke-width="2.5"/>
+        <polygon points="650,480 685,170 720,480" fill="#1e293b" stroke="#93c5fd" stroke-width="2.5"/>
+        <rect x="525" y="280" width="150" height="220" fill="#0f172a" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="600" cy="340" r="28" fill="#93c5fd" opacity="0.45"/>
+      
+  <rect x="280" y="540" width="640" height="58" rx="29" fill="rgba(6,9,17,0.78)" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="600" y="577" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="4" fill="#f8fafc" text-anchor="middle">MOUNT MARY BASILICA</text>
+</svg>
